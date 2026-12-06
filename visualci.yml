@@ -1,2 +1,11 @@
 project: visualcihq/plotly-js
 threshold: 0.1
+ignore:
+  # map_predefined-styles1 is on test-image's flaky_maps list: the titles of
+  # its three "-nolabels" panels render on some runs and not on others. Only
+  # those three titles are left out; the maps themselves are still compared.
+  - snapshots: "map_predefined-styles1"
+    rects:
+      - { x: 320, y: 1010, width: 260, height: 90 }
+      - { x: 320, y: 1830, width: 260, height: 100 }
+      - { x: 320, y: 2660, width: 260, height: 90 }
