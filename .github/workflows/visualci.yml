@@ -83,12 +83,6 @@ jobs:
           path: build/test_images/
           merge-multiple: true
 
-      # Leave out the mocks that test-image never compares (its disallow list).
-      - name: Leave out the disallowed mocks
-        run: |
-          jq -r '.disallow[]' test/image/compare_pixels_collections.json |
-            while read -r mock; do rm -f "build/test_images/$mock.png"; done
-
       - uses: DocSpring/visualci/clients/github-action@v0.2.33
         with:
           token: ${{ secrets.VISUALCI_TOKEN }}
